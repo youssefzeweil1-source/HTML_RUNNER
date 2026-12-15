@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HTML Runner — ارفع وعدّل وشغّل ملفات HTML مباشرة في المتصفح." />
+  <title>HTML Runner — شغّل ملفك</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="HTML Runner">
+        <span class="brand-mark" aria-hidden="true">&lt;•&gt;</span>
+        <span><strong>HTML Runner</strong><small>مختبرك السريع للويب</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="save-state" id="saveState">جاهز</span>
+        <button class="ghost-btn" id="downloadBtn" type="button">تنزيل HTML</button>
+        <button class="run-btn top-run" id="runTopBtn" type="button"><span aria-hidden="true">▶</span> تشغيل</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro-row">
+        <div>
+          <p class="eyebrow">تجربة بدون إعداد</p>
+          <h1>ارفع ملفك وشوف الموقع فورًا.</h1>
+          <p class="intro-copy">الصق كود HTML أو حمّل ملفًا من جهازك، ثم اضغط تشغيل لمشاهدة النتيجة في مساحة منفصلة.</p>
+        </div>
+        <div class="quick-stat"><span class="stat-dot"></span><span id="runtimeStatus">المعاينة متوقفة</span></div>
+      </section>
+
+      <section class="upload-zone" id="dropZone" tabindex="0" aria-label="منطقة رفع ملف HTML">
+        <div class="upload-icon" aria-hidden="true">↑</div>
+        <div class="upload-copy">
+          <strong>اسحب ملف HTML هنا</strong>
+          <span>أو اختره من جهازك — لا يتم رفع الملف إلى خادم</span>
+        </div>
+        <button class="outline-btn" id="browseBtn" type="button">اختيار ملف</button>
+        <input id="fileInput" type="file" accept=".html,.htm,text/html" hidden />
+      </section>
+
+      <section class="workspace" aria-label="مساحة العمل">
+        <article class="panel editor-panel">
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <span class="panel-kicker">01</span>
+              <div><h2>المحرر</h2><p id="fileName">untitled.html</p></div>
+            </div>
+            <div class="editor-meta"><span id="lineCount">1 سطر</span><span id="charCount">0 حرف</span></div>
+          </div>
+          <div class="editor-wrap">
+            <div class="line-numbers" id="lineNumbers" aria-hidden="true">1</div>
+            <textarea id="codeEditor" spellcheck="false" aria-label="محرر كود HTML"></textarea>
+          </div>
+          <div class="panel-foot">
+            <span class="hint">Ctrl / Cmd + Enter للتشغيل</span>
+            <button class="text-btn" id="resetBtn" type="button">إرجاع المثال</button>
+          </div>
+        </article>
+
+        <article class="panel preview-panel">
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <span class="panel-kicker teal">02</span>
+              <div><h2>المعاينة</h2><p>نسخة حية من الكود الحالي</p></div>
+            </div>
+            <div class="preview-tools">
+              <span class="live-badge"><i></i> LIVE</span>
+              <button class="icon-btn" id="refreshBtn" type="button" aria-label="تحديث المعاينة" title="تحديث المعاينة">↻</button>
+              <button class="icon-btn" id="fullscreenBtn" type="button" aria-label="ملء الشاشة" title="ملء الشاشة">⛶</button>
+            </div>
+          </div>
+          <div class="preview-frame-wrap" id="previewFrameWrap">
+            <iframe id="previewFrame" title="معاينة الموقع" sandbox="allow-scripts"></iframe>
+            <div class="empty-preview" id="emptyPreview"><span>✦</span><strong>المعاينة تظهر هنا</strong><small>اضغط تشغيل بعد تعديل الكود</small></div>
+          </div>
+          <div class="panel-foot preview-foot"><span id="previewTime">لم يتم التشغيل بعد</span><span class="sandbox-note">sandbox / allow-scripts</span></div>
+        </article>
+      </section>
+
+      <section class="bottom-row">
+        <div class="tip-card"><span class="tip-icon">✦</span><div><strong>ملاحظة سريعة</strong><p>الملف يعمل داخل نافذة معزولة نسبيًا، لذلك لا يمكنه تعديل منصة HTML Runner نفسها.</p></div></div>
+        <div class="shortcuts"><span>اختصارات</span><kbd>Ctrl</kbd><b>+</b><kbd>Enter</kbd><span>تشغيل</span></div>
+      </section>
+    </main>
+    <footer><span>HTML Runner</span><span>ملفاتك تبقى في متصفحك</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
